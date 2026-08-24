@@ -304,37 +304,20 @@ src="https://www.facebook.com/tr?id=1262042773658069&ev=PageView&noscript=1"
 </body>
   <script>
   const timerElem = document.getElementById('redirect-timer');
-  let countdownTimer;
 
-  function startRedirectCountdown() {
-    clearInterval(countdownTimer);
+  let seconds = 5;
 
-    let seconds = 5;
+  timerElem.textContent = `Redirecting in ${seconds} seconds...`;
 
-    if (timerElem) {
-      timerElem.textContent = `Redirecting in ${seconds} seconds...`;
+  setInterval(function () {
+    seconds--;
+
+    if (seconds <= 0) {
+      seconds = 5;
     }
 
-    countdownTimer = setInterval(() => {
-      seconds--;
-
-      if (seconds <= 0) {
-        clearInterval(countdownTimer);
-
-        window.location.href = "https://t.me/+5NgTLe-9gh42OGE1";
-        return;
-      }
-
-      if (timerElem) {
-        timerElem.textContent = `Redirecting in ${seconds} seconds...`;
-      }
-    }, 1000);
-  }
-
-  // First visit + every time user comes back with Back button
-  window.addEventListener('pageshow', function () {
-    startRedirectCountdown();
-  });
+    timerElem.textContent = `Redirecting in ${seconds} seconds...`;
+  }, 1000);
 </script>
-
+  
 </html>
