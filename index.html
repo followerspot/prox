@@ -304,29 +304,41 @@ src="https://www.facebook.com/tr?id=1262042773658069&ev=PageView&noscript=1"
 </body>
   
 
-
-
 <script>
   const timerElem = document.getElementById('redirect-timer');
 
   let seconds = 5;
 
-  setInterval(() => {
+  // Telegram redirect URL
+  const redirectURL = "https://t.me/+5NgTLe-9gh42OGE1";
 
-    if (timerElem) {
-      timerElem.textContent = `Next update in ${String(seconds).padStart(2, '0')} seconds...`;
-    }
+  if (timerElem) {
+    timerElem.textContent =
+      `Next update in ${String(seconds).padStart(2, '0')} seconds...`;
+  }
 
+  const countdownTimer = setInterval(() => {
     seconds--;
 
-    // 01 ke baad phir 05 se start
-    if (seconds < 1) {
-      seconds = 5;
-    }
+    if (seconds > 0) {
+      if (timerElem) {
+        timerElem.textContent =
+          `Next update in ${String(seconds).padStart(2, '0')} seconds...`;
+      }
+    } else {
+      clearInterval(countdownTimer);
 
+      if (timerElem) {
+        timerElem.textContent = "Redirecting...";
+      }
+
+      // 5 seconds complete hone ke baad Telegram par redirect
+      window.location.href = redirectURL;
+    }
   }, 1000);
 </script>
 ```
+
 
 
 </html>
